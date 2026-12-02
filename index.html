@@ -316,19 +316,15 @@ details .ans{color:var(--text-secondary);padding:0 40px 24px 0;max-width:62ch}
 .contact a{text-decoration:none;display:inline-flex;gap:12px;align-items:center;font-weight:500}
 .contact a:hover{color:var(--accent)}
 .contact svg{width:22px;height:22px;color:var(--accent);flex:0 0 22px}
-form{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
-form .full{grid-column:1/-1}
-label{display:block;font-size:.92rem;font-weight:600;margin-bottom:6px}
-input,select,textarea{width:100%;font:400 1rem var(--body);color:var(--text-primary);background:#1b1d1a;border:1px solid rgba(238,237,228,.34);border-radius:12px;padding:12px 14px;transition:border-color .3s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-textarea{min-height:96px;resize:vertical}
-form .note{font-size:.9rem;color:var(--text-secondary)}
-.sent{display:none;grid-column:1/-1;background:var(--panel-2);border:1px solid var(--accent);border-radius:14px;padding:16px 18px}
-.sent .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.sent .btn{font-size:.95rem;padding:10px 18px}
-form.done .sent{display:block}
+.formbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+.formbox .formtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.formbox .formtop p{font-size:.95rem;color:var(--text-secondary);margin:0;max-width:40ch}
+.formbox .formtop .btn{font-size:.95rem;padding:10px 18px}
+.formbox iframe{display:block;width:100%;height:3700px;border:0;border-radius:14px;background:#fff}
+.formbox .note{font-size:.9rem;color:var(--text-secondary);margin:0}
+@media (max-width:640px){.formbox iframe{height:4000px}}
+@media (min-width:861px){.request .grid>div:first-child{position:sticky;top:110px}}
 @media (max-width:860px){.request .grid{grid-template-columns:1fr}}
-@media (max-width:520px){form{grid-template-columns:1fr}}
 
 /* footer */
 footer{padding:64px clamp(16px,5vw,64px) 40px;border-top:1px solid var(--line)}
@@ -561,21 +557,14 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <li><span style="display:inline-flex;gap:12px;align-items:center;color:var(--text-secondary)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px;color:var(--accent)"><path d="M12 22s8-7.4 8-13a8 8 0 0 0-16 0c0 5.6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>Serving Greater Pittsburgh</span></li>
         </ul>
       </div>
-      <form class="rv" id="reqform" novalidate>
-        <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-        <div class="full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-        <div><label for="f-date">Move date</label><input id="f-date" name="date" type="date"></div>
-        <div><label for="f-plan">Plan</label>
-          <select id="f-plan" name="plan">
-            <option>10 bins, $79</option><option selected>20 bins, $119</option><option>40 bins, $199</option><option>60 bins, $259</option><option>Not sure yet</option>
-          </select></div>
-        <div class="full"><label for="f-zip">Delivery ZIP or town</label><input id="f-zip" name="zip" autocomplete="postal-code" placeholder="e.g. 15237 or Cranberry"></div>
-        <div class="full"><label for="f-notes">Anything else? <span style="font-weight:400;color:var(--text-secondary)">(add-ons, extra bins, more time)</span></label><textarea id="f-notes" name="notes"></textarea></div>
-        <div class="full"><button class="btn btn-primary" type="submit">Request my bins</button></div>
-        <p class="note full">Sending opens your email app with everything filled in, addressed to Miranda at Packwise. Hit send there and you're done. No email app? You can text the same request instead.</p>
-        <div class="sent" role="status"><p>Your email app should be open with your request ready. Send it, and Miranda will be in touch.</p><p style="margin-top:8px">Nothing opened? Send it another way, or call 412-444-8833.</p><div class="row"><a class="btn btn-primary" id="sms-link" href="sms:+14124448833">Text it instead</a><button class="btn btn-ghost" type="button" id="copy-req">Copy my request</button></div></div>
-      </form>
+      <div class="formbox rv" id="reqform">
+        <div class="formtop">
+          <p>Fill out the request right here. On a phone, opening it full screen can be easier.</p>
+          <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd1rH_ujlTOhrzWEWuIy2JX9q6nTAc1ymGxwlHMc_h9Z3T_ag/viewform" target="_blank" rel="noopener">Open the form</a>
+        </div>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd1rH_ujlTOhrzWEWuIy2JX9q6nTAc1ymGxwlHMc_h9Z3T_ag/viewform?embedded=true" title="Reserve Your PackWise Bins request form" loading="lazy">Loading the request form. If it doesn't show, use the Open the form button.</iframe>
+        <p class="note">Questions first? Call or text 412-444-8833.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -706,7 +695,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   PORTRAIT.addEventListener('change', () => { if (!still) startVideo(); });
 
   /* ---------- plan picker (the interactive moment) ---------- */
-  const opts = $$('.opt'), totes = $$('.tote'), tiers = $$('.tier'), result = $('.result'), plan = $('#f-plan');
+  const opts = $$('.opt'), totes = $$('.tote'), tiers = $$('.tier'), result = $('.result');
   const LAYERS = [1, 2, 4, 6];
   const COPY = [
     '<strong>10 bins, $79.</strong> Right-sized for a studio, a dorm or a remodel.',
@@ -727,13 +716,11 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     });
     tiers.forEach(el => el.classList.toggle('pick', +el.dataset.i === t));
     result.innerHTML = COPY[t] + ' Delivery and pickup included. <a href="#request">Request these bins</a>';
-    plan.selectedIndex = t;
   }
   opts.forEach(o => o.addEventListener('click', () => pick(o)));
   $$('.tier .btn').forEach(a => a.addEventListener('click', () => {
     const t = +a.dataset.plan;
     tiers.forEach(el => el.classList.toggle('pick', +el.dataset.i === t));
-    plan.selectedIndex = t;
   }));
 
   function pinToFinalStates() {
@@ -744,42 +731,20 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     if (pressed) totes.forEach((el, i) => el.classList.toggle('on', i < LAYERS[+pressed.dataset.tier]));
   }
   function unpinFinalStates() { /* entrances are one-way; scrub state is recomputed by enableScrub */ }
+  /* ---------- request form (embedded Google Form) ---------- */
+  /* After a submit the form's thank-you page is short, so shrink the frame and bring it into view. */
+  const reqFrame = $('#reqform iframe');
+  let reqLoads = 0;
+  if (reqFrame) reqFrame.addEventListener('load', () => {
+    if (++reqLoads < 2) return;
+    reqFrame.style.height = '720px';
+    window.scrollTo({ top: reqFrame.getBoundingClientRect().top + window.scrollY - 96, behavior: RM.matches ? 'auto' : 'smooth' });
+  });
+
   RM.addEventListener('change', e => { if (e.matches) pinToFinalStates(); else startVideo(); });
   if (RM.matches) pinToFinalStates();
   startVideo();
 
-  /* ---------- request form (mailto) ---------- */
-  const form = $('#reqform'), smsLink = $('#sms-link'), copyBtn = $('#copy-req');
-  const d = new Date(); form.date.min = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  let lastBody = '';
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = form.name.value.trim(), phone = form.phone.value.trim();
-    if (!name || !phone) { (name ? form.phone : form.name).focus(); form.reportValidity(); return; }
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const body = [
-      `Name: ${name}`, `Phone: ${phone}`, `Email: ${form.email.value.trim()}`,
-      `Move date: ${form.date.value || 'Not set yet'}`, `Plan: ${form.plan.value}`,
-      `Delivery ZIP or town: ${form.zip.value.trim()}`, '', form.notes.value.trim()
-    ].join('\n');
-    lastBody = 'Packwise bin request\n' + body.trim();
-    smsLink.href = 'sms:+14124448833?&body=' + encodeURIComponent(lastBody);
-    copyBtn.textContent = 'Copy my request';
-    location.href = 'mailto:miranda@packwisebins.com?subject=' + encodeURIComponent('Bin request from ' + name) + '&body=' + encodeURIComponent(body);
-    form.classList.add('done');
-    $('.sent').scrollIntoView({ block: 'nearest', behavior: RM.matches ? 'auto' : 'smooth' });
-  });
-  copyBtn.addEventListener('click', async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(lastBody); ok = true; }
-    catch (err) {
-      const ta = document.createElement('textarea'); ta.value = lastBody; ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      try { ok = document.execCommand('copy'); } catch (e2) {}
-      document.body.removeChild(ta);
-    }
-    copyBtn.textContent = ok ? 'Copied. Paste it in a text or email.' : 'Copy failed. Please call instead.';
-  });
 })();
 </script>
 </body>
